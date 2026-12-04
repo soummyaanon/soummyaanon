@@ -1,5 +1,10 @@
 <p align="center"> <img src="https://github.com/user-attachments/assets/92f9b0bd-6d86-4a69-869c-a8f1e2e9bf61" alt="soummyaanon-space-shooter" /></p>
 
+# Hi, I'm Soumyaranjan Panda
+
+AI Engineer and founder of Bixai. Portfolio, projects and writing: **[soumyapanda.dev](https://soumyapanda.dev)**
+
+
 **I love how tech is evolving — and I want to be a part of it.**
 
 [![CodeTime Badge](https://shields.jannchie.com/endpoint?style=social&color=222&url=https%3A%2F%2Fapi.codetime.dev%2Fv3%2Fusers%2Fshield%3Fuid%3D30864)](https://codetime.dev)
