@@ -2,9 +2,11 @@ import datetime
 import json
 import os
 from html import escape
+from io import BytesIO
 from pathlib import Path
 
 import requests
+from PIL import Image, ImageFilter, ImageOps
 from dateutil import relativedelta
 
 USER_NAME = os.environ.get("USER_NAME", "soummyaanon")
@@ -14,6 +16,12 @@ ROOT = Path(__file__).parent
 CACHE_FILE = ROOT / "cache" / "loc.json"
 LINE_WIDTH = 58
 API = "https://api.github.com/graphql"
+ART_FILE = ROOT / "ascii_art.txt"
+ART_COLS, ART_ROWS = 68, 50
+ART_CELL_W, ART_CELL_H = 5.4, 10
+ART_FONT_SIZE = 9
+ART_RAMP = " .:-=+*#%@"
+ART_GAMMA = 0.75
 
 PROFILE = [
     ("header", "soumya@panda"),
@@ -80,11 +88,37 @@ def user_info():
             id
             createdAt
             followers { totalCount }
+            avatarUrl(size: 460)
           }
         }""",
         {"login": USER_NAME},
     )["user"]
-    return data["id"], data["createdAt"], data["followers"]["totalCount"]
+    return data["id"], data["createdAt"], data["followers"]["totalCount"], data["avatarUrl"]
+
+
+def avatar_art(avatar_url):
+    try:
+        response = requests.get(avatar_url, timeout=60)
+        response.raise_for_status()
+        img = Image.open(BytesIO(response.content)).convert("L")
+    except (requests.RequestException, OSError) as error:
+        print(f"Avatar fetch failed, keeping previous art: {error}")
+        return ART_FILE.read_text().splitlines()
+    width, height = img.size
+    crop_width = min(width, int(height * ART_COLS * ART_CELL_W / (ART_ROWS * ART_CELL_H)))
+    left = (width - crop_width) // 2
+    img = img.crop((left, 0, left + crop_width, height))
+    img = ImageOps.autocontrast(img, cutoff=2)
+    img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=160, threshold=2))
+    img = img.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
+    img = ImageOps.autocontrast(img, cutoff=1)
+    img = img.point(lambda v: round(255 * (v / 255) ** ART_GAMMA))
+    lines = [
+        "".join(ART_RAMP[img.getpixel((x, y)) * len(ART_RAMP) // 256] for x in range(ART_COLS))
+        for y in range(ART_ROWS)
+    ]
+    ART_FILE.write_text("\n".join(lines) + "\n")
+    return lines
 
 
 def repositories(affiliations):
@@ -264,10 +298,10 @@ def render(theme, art, stats):
         "text, tspan {white-space: pre;}",
         "</style>",
         f'<rect width="{width}px" height="{height}px" fill="{theme["bg"]}" rx="15"/>',
-        f'<text x="15" y="30" fill="{theme["text"]}" class="ascii">',
+        f'<text x="15" y="20" fill="{theme["text"]}" font-size="{ART_FONT_SIZE}px" font-weight="bold" class="ascii">',
     ]
     for i, line in enumerate(art):
-        out.append(f'<tspan x="15" y="{30 + 20 * i}">{escape(line)}</tspan>')
+        out.append(f'<tspan x="15" y="{20 + ART_CELL_H * i:g}">{escape(line)}</tspan>')
     out.append("</text>")
     out.append(f'<text x="390" y="30" fill="{theme["text"]}">')
 
@@ -293,7 +327,7 @@ def render(theme, art, stats):
 
 
 def main():
-    author_id, created_at, followers = user_info()
+    author_id, created_at, followers, avatar_url = user_info()
     owned_count, owned = repositories(["OWNER"])
     contributed_count, contributed = repositories(["OWNER", "COLLABORATOR", "ORGANIZATION_MEMBER"])
     loc_add, loc_del = lines_of_code(contributed, author_id)
@@ -308,7 +342,7 @@ def main():
         "loc_add": fmt(loc_add),
         "loc_del": fmt(loc_del),
     }
-    art = (ROOT / "ascii_art.txt").read_text().splitlines()
+    art = avatar_art(avatar_url)
     for filename, theme in THEMES.items():
         (ROOT / filename).write_text(render(theme, art, stats))
     print(json.dumps(stats, indent=2))

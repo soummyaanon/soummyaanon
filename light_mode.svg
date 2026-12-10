@@ -16,32 +16,57 @@ size-adjust: 109%;
 text, tspan {white-space: pre;}
 </style>
 <rect width="985px" height="530px" fill="#f6f8fa" rx="15"/>
-<text x="15" y="30" fill="#24292f" class="ascii">
-<tspan x="15" y="30">                                      </tspan>
-<tspan x="15" y="50">               ``````.&#x27;.              </tspan>
-<tspan x="15" y="70">           ``..````````.:;!:          </tspan>
-<tspan x="15" y="90">         `..`            `&#x27;:i!`       </tspan>
-<tspan x="15" y="110">       `..`          `&#x27;&#x27;&#x27;`  .:i:      </tspan>
-<tspan x="15" y="130">      .&#x27;`         `.&#x27;:|k%%i,  &#x27;,:     </tspan>
-<tspan x="15" y="150">    .,;.    ``````..,;im@@Hk|`  ;     </tspan>
-<tspan x="15" y="170">   ,|,:     ```.`...&#x27;,;ikHm%l|  ,     </tspan>
-<tspan x="15" y="190">   !|&#x27;&#x27;      ...&#x27;.&#x27;&#x27;&#x27;&#x27;,:;;i|||&#x27; ,     </tspan>
-<tspan x="15" y="210">  `:&#x27;..      .&#x27;,,:,::..:..&#x27;.&#x27;&#x27;.`&#x27;     </tspan>
-<tspan x="15" y="230">  `;&#x27;.&#x27;`       .,!||:  &#x27;       `,     </tspan>
-<tspan x="15" y="250">  .;:`,,`        `iH&#x27;         &#x27;&#x27;:     </tspan>
-<tspan x="15" y="270">``;;.`&#x27;&#x27;&#x27;.`        l.       .,:k&#x27;.....</tspan>
-<tspan x="15" y="290">,:;.&#x27;&#x27;....&#x27;&#x27;.`     `     `.&#x27;&#x27;|HH:::;;!</tspan>
-<tspan x="15" y="310">!:,,::&#x27;.```.&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;,,,:imMMklkkkkm</tspan>
-<tspan x="15" y="330">,&#x27;ilji:&#x27;&#x27;` ````&#x27;;|iiiiiii;!;;!k%%%%mmm</tspan>
-<tspan x="15" y="350">.&#x27;&#x27;&#x27;...` `              `.&#x27;&#x27;&#x27;:ij||k%HM</tspan>
-<tspan x="15" y="370">:::::&#x27;`` ..:::::::::::::;|,.,:::jHH%mm</tspan>
-<tspan x="15" y="390">:::,::,` .,;:::::::::::!ii&#x27;.&#x27;&#x27;:kHMm%MH</tspan>
-<tspan x="15" y="410">::::,::,```::::::::::;|iii&#x27;..:mmHM%%%%</tspan>
-<tspan x="15" y="430">!!;:::::. `;!::::;;;!iiiij&#x27;..immmm%@@@</tspan>
-<tspan x="15" y="450">:::::::,  .,,,,,::::::::;!!,``kmmmmH@@</tspan>
-<tspan x="15" y="470">:::::::. .,```````````.,:::j&#x27;`|kkkkm@@</tspan>
-<tspan x="15" y="490">:,:::::.`&#x27;............:;;!!;i.!kkkkk@@</tspan>
-<tspan x="15" y="510">..&#x27;&#x27;,,,.....`````````,,,,:;!!!!ljii|kl</tspan>
+<text x="15" y="20" fill="#24292f" font-size="9px" font-weight="bold" class="ascii">
+<tspan x="15" y="20">                                                                    </tspan>
+<tspan x="15" y="30">                                                                    </tspan>
+<tspan x="15" y="40">                                                                    </tspan>
+<tspan x="15" y="50">                                                                    </tspan>
+<tspan x="15" y="60">                                                                    </tspan>
+<tspan x="15" y="70">                                                                    </tspan>
+<tspan x="15" y="80">                                                                    </tspan>
+<tspan x="15" y="90">                             ............                           </tspan>
+<tspan x="15" y="100">                        .:-:::::::::::--=-==:                       </tspan>
+<tspan x="15" y="110">                     .::::::::--:::::::----=*#+-                    </tspan>
+<tspan x="15" y="120">                   :::::--::..          ..:--=***=                  </tspan>
+<tspan x="15" y="130">                 .-::--:.                    :-=+**-                </tspan>
+<tspan x="15" y="140">                :-:==:               ....      .-++#+               </tspan>
+<tspan x="15" y="150">               :--=:             ...::-=+++=:.   :==+*              </tspan>
+<tspan x="15" y="160">              .---.       .........::-=+*#%%#*=    --=+             </tspan>
+<tspan x="15" y="170">              --=.       .........::-=+*#%@@@##*:   =.*:            </tspan>
+<tspan x="15" y="180">           .-==+:      ::.......:::--=+*#@@@%%%#*:  . ==            </tspan>
+<tspan x="15" y="190">          :+*==+       :::....:::::--==+*#@@%#%##*:   ==            </tspan>
+<tspan x="15" y="200">         .+++:+-       :::::::.:::::--==+**%@##%*#*.  =.            </tspan>
+<tspan x="15" y="210">         :++*-=:  .   ..:::::::::::-:--==+=+##*#***-  +.            </tspan>
+<tspan x="15" y="220">         =+#+.-.       ..::::--::-::-----==-=*+++++=. +.            </tspan>
+<tspan x="15" y="230">         +=-:.-.        :------=--=-=----=-.-=---===. =.            </tspan>
+<tspan x="15" y="240">         +=.-:-:        .:--=--====-+:--:+..::.:::::.:=:            </tspan>
+<tspan x="15" y="250">         ++- ::-           .-=====+=+ :.-=  . ........--            </tspan>
+<tspan x="15" y="260">         +=+.:---            .-*#%#*+   :.          - :+            </tspan>
+<tspan x="15" y="270">        .+=+::=--:             .-#@%-              --:=-      .....:</tspan>
+<tspan x="15" y="280">        -++=..-=---.             .@#             .-=-=+ ...:::::::::</tspan>
+<tspan x="15" y="290">:::::..:+=+:..:-----:            .**:          .:==--%=.::::::::::::</tspan>
+<tspan x="15" y="300">::::::.==+: ::-.:-::--:.          =+-        .:--:-+%@=.:::----=====</tspan>
+<tspan x="15" y="310">*+++===++-.=--:::-:::--=-:.              ..:---:.=#@@#-=====++++***#</tspan>
+<tspan x="15" y="320">%%%%%#===.-===::::.:::::-----::::....:::----:::=#@@@@+****#####%%%%%</tspan>
+<tspan x="15" y="330">%%%#+-==-=====---:....:-::::-=---=====------==%%%#@@#%%%%%%%%%%%%%%%</tspan>
+<tspan x="15" y="340">%*+===-:*%%%%#=---:...::::-:-*++***********++*#*++##%%%%%%###%%%%%%%</tspan>
+<tspan x="15" y="350">+==--:.=#*++====::--      ...-=+***********=--:.-- =%%%@#%%%%%##%%%%</tspan>
+<tspan x="15" y="360">+-:...:::::..::::..:..                   .....:=-.****#==##%%@@@%##%</tspan>
+<tspan x="15" y="370">:..:--=-====-::::....:----------------------===::=+++*-+%#####%@@@@%</tspan>
+<tspan x="15" y="380">::-==========- ....:::+====================+*:..=====:*%%@@%%##%@@@@</tspan>
+<tspan x="15" y="390">::::-==========... :+:====================+**..-:-=-:#%%@%%@@@%##@@@</tspan>
+<tspan x="15" y="400">:::-======--====...:*:+==================****:::::::#%%@%#%##@@%##@@</tspan>
+<tspan x="15" y="410">::-========-====-..:-:+-===============+*****::::::#%%@@%%%%#%%%%#%@</tspan>
+<tspan x="15" y="420">:-========-======-.. :+===============+******:::::*%%%%%@%%%%%%%%%#@</tspan>
+<tspan x="15" y="430">-====++++=========...:=+=============*******#.:-:-@%%%%%%%@@@@@%%%%%</tspan>
+<tspan x="15" y="440">=====++++========- ..:=+=====+++++++********#..:. *@%%%%%%%@@@@@####</tspan>
+<tspan x="15" y="450">=================..  ========++++++++=+++=+++=* :..%%%%%%%#%@@@@####</tspan>
+<tspan x="15" y="460">================:.  -+: .........  ..... .:-:*@= : +%#######@@@@####</tspan>
+<tspan x="15" y="470">================.. :+-.:::::::::::::::::-+==+:*@-..=%#######@@@@%###</tspan>
+<tspan x="15" y="480">=======-========: .+-.:::::::::::::::::-++++++-*@. =%#######@@@@%###</tspan>
+<tspan x="15" y="490">-======-========. +-.::::::::::::::::.:+===++++=*# -%#######%@@@@##*</tspan>
+<tspan x="15" y="500">..::----========.--:::::.............:-----=++++=*=:%####%%#%@%#*-::</tspan>
+<tspan x="15" y="510">........:::---==:-:::::.............:=-------=+++=+=%#**++=-=*+*+.--</tspan>
 </text>
 <text x="390" y="30" fill="#24292f">
 <tspan x="390" y="30">soumya@panda -—————————————————————————————————————————-—-</tspan>
@@ -63,8 +88,8 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="370"><tspan class="cc">. </tspan><tspan class="key">X</tspan>:<tspan class="cc"> ............................................ </tspan><tspan class="value">SoumyapX</tspan></tspan>
 <tspan x="390" y="390"><tspan class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">soummyaanon</tspan></tspan>
 <tspan x="390" y="430">- GitHub Stats -———————————————————————————————————————-—-</tspan>
-<tspan x="390" y="450"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">86</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">117</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">95</tspan></tspan>
+<tspan x="390" y="450"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">86</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">124</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">95</tspan></tspan>
 <tspan x="390" y="470"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">1,749</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ........ </tspan><tspan class="value">111</tspan></tspan>
-<tspan x="390" y="490"><tspan class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">1,754,621</tspan> ( <tspan class="addColor">1,899,952++</tspan>, <tspan class="delColor">145,331--</tspan> )</tspan>
+<tspan x="390" y="490"><tspan class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">1,755,015</tspan> ( <tspan class="addColor">1,900,535++</tspan>, <tspan class="delColor">145,520--</tspan> )</tspan>
 </text>
 </svg>
