@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="985px" height="530px" font-size="16px">
+<style>
+@font-face {
+src: local('Consolas'), local('Consolas Bold');
+font-family: 'ConsolasFallback';
+font-display: swap;
+-webkit-size-adjust: 109%;
+size-adjust: 109%;
+}
+.key {fill: #ffa657;}
+.value {fill: #a5d6ff;}
+.addColor {fill: #3fb950;}
+.delColor {fill: #f85149;}
+.cc {fill: #616e7f;}
+text, tspan {white-space: pre;}
+</style>
+<rect width="985px" height="530px" fill="#161b22" rx="15"/>
+<text x="15" y="30" fill="#c9d1d9" class="ascii">
+<tspan x="15" y="30">                                      </tspan>
+<tspan x="15" y="50">               ``````.&#x27;.              </tspan>
+<tspan x="15" y="70">           ``..````````.:;!:          </tspan>
+<tspan x="15" y="90">         `..`            `&#x27;:i!`       </tspan>
+<tspan x="15" y="110">       `..`          `&#x27;&#x27;&#x27;`  .:i:      </tspan>
+<tspan x="15" y="130">      .&#x27;`         `.&#x27;:|k%%i,  &#x27;,:     </tspan>
+<tspan x="15" y="150">    .,;.    ``````..,;im@@Hk|`  ;     </tspan>
+<tspan x="15" y="170">   ,|,:     ```.`...&#x27;,;ikHm%l|  ,     </tspan>
+<tspan x="15" y="190">   !|&#x27;&#x27;      ...&#x27;.&#x27;&#x27;&#x27;&#x27;,:;;i|||&#x27; ,     </tspan>
+<tspan x="15" y="210">  `:&#x27;..      .&#x27;,,:,::..:..&#x27;.&#x27;&#x27;.`&#x27;     </tspan>
+<tspan x="15" y="230">  `;&#x27;.&#x27;`       .,!||:  &#x27;       `,     </tspan>
+<tspan x="15" y="250">  .;:`,,`        `iH&#x27;         &#x27;&#x27;:     </tspan>
+<tspan x="15" y="270">``;;.`&#x27;&#x27;&#x27;.`        l.       .,:k&#x27;.....</tspan>
+<tspan x="15" y="290">,:;.&#x27;&#x27;....&#x27;&#x27;.`     `     `.&#x27;&#x27;|HH:::;;!</tspan>
+<tspan x="15" y="310">!:,,::&#x27;.```.&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;&#x27;,,,:imMMklkkkkm</tspan>
+<tspan x="15" y="330">,&#x27;ilji:&#x27;&#x27;` ````&#x27;;|iiiiiii;!;;!k%%%%mmm</tspan>
+<tspan x="15" y="350">.&#x27;&#x27;&#x27;...` `              `.&#x27;&#x27;&#x27;:ij||k%HM</tspan>
+<tspan x="15" y="370">:::::&#x27;`` ..:::::::::::::;|,.,:::jHH%mm</tspan>
+<tspan x="15" y="390">:::,::,` .,;:::::::::::!ii&#x27;.&#x27;&#x27;:kHMm%MH</tspan>
+<tspan x="15" y="410">::::,::,```::::::::::;|iii&#x27;..:mmHM%%%%</tspan>
+<tspan x="15" y="430">!!;:::::. `;!::::;;;!iiiij&#x27;..immmm%@@@</tspan>
+<tspan x="15" y="450">:::::::,  .,,,,,::::::::;!!,``kmmmmH@@</tspan>
+<tspan x="15" y="470">:::::::. .,```````````.,:::j&#x27;`|kkkkm@@</tspan>
+<tspan x="15" y="490">:,:::::.`&#x27;............:;;!!;i.!kkkkk@@</tspan>
+<tspan x="15" y="510">..&#x27;&#x27;,,,.....`````````,,,,:;!!!!ljii|kl</tspan>
+</text>
+<text x="390" y="30" fill="#c9d1d9">
+<tspan x="390" y="30">soumya@panda -—————————————————————————————————————————-—-</tspan>
+<tspan x="390" y="50"><tspan class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ....................................... </tspan><tspan class="value">macOS, Linux</tspan></tspan>
+<tspan x="390" y="70"><tspan class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">5 years, 2 months, 12 days</tspan></tspan>
+<tspan x="390" y="90"><tspan class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ........................................ </tspan><tspan class="value">Bixai.dev</tspan></tspan>
+<tspan x="390" y="110"><tspan class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> .......................... </tspan><tspan class="value">AI Engineer &amp; Founder</tspan></tspan>
+<tspan x="390" y="130"><tspan class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">VSCode, Cursor, Claude Code</tspan></tspan>
+<tspan x="390" y="150" class="cc">. </tspan>
+<tspan x="390" y="170"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">TypeScript, JavaScript, Python</tspan></tspan>
+<tspan x="390" y="190"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">HTML, CSS, JSON, YAML, Markdown</tspan></tspan>
+<tspan x="390" y="210"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ................... </tspan><tspan class="value">English, Hindi, Odia</tspan></tspan>
+<tspan x="390" y="230" class="cc">. </tspan>
+<tspan x="390" y="250"><tspan class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">Agentic Automation, Healthcare AI</tspan></tspan>
+<tspan x="390" y="270"><tspan class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Building</tspan>:<tspan class="cc"> ........... </tspan><tspan class="value">AI Agents, Developer Tools</tspan></tspan>
+<tspan x="390" y="310">- Contact -————————————————————————————————————————————-—-</tspan>
+<tspan x="390" y="330"><tspan class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> ............................... </tspan><tspan class="value">soumyapanda.dev</tspan></tspan>
+<tspan x="390" y="350"><tspan class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................ </tspan><tspan class="value">soumyapanda12</tspan></tspan>
+<tspan x="390" y="370"><tspan class="cc">. </tspan><tspan class="key">X</tspan>:<tspan class="cc"> ............................................ </tspan><tspan class="value">SoumyapX</tspan></tspan>
+<tspan x="390" y="390"><tspan class="cc">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">soummyaanon</tspan></tspan>
+<tspan x="390" y="430">- GitHub Stats -———————————————————————————————————————-—-</tspan>
+<tspan x="390" y="450"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">86</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">124</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">95</tspan></tspan>
+<tspan x="390" y="470"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">1,747</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ........ </tspan><tspan class="value">111</tspan></tspan>
+<tspan x="390" y="490"><tspan class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">1,753,773</tspan> ( <tspan class="addColor">1,899,263++</tspan>, <tspan class="delColor">145,490--</tspan> )</tspan>
+</text>
+</svg>
