@@ -31,5 +31,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dark_mode.svg light_mode.svg ascii_art.txt cache/loc.json
+          git add dark_mode.svg light_mode.svg ascii_art.json cache/loc.json
           git diff --cached --quiet || { git commit -m "chore: update profile stats [skip ci]" && git push; }

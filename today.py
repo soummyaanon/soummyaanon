@@ -6,7 +6,7 @@ from io import BytesIO
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from dateutil import relativedelta
 
 USER_NAME = os.environ.get("USER_NAME", "soummyaanon")
@@ -16,12 +16,14 @@ ROOT = Path(__file__).parent
 CACHE_FILE = ROOT / "cache" / "loc.json"
 LINE_WIDTH = 58
 API = "https://api.github.com/graphql"
-ART_FILE = ROOT / "ascii_art.txt"
-ART_COLS, ART_ROWS = 68, 50
-ART_CELL_W, ART_CELL_H = 5.4, 10
-ART_FONT_SIZE = 9
-ART_RAMP = " .:-=+*#%@"
+ART_FILE = ROOT / "ascii_art.json"
+ART_COLS, ART_ROWS = 86, 61
+ART_CELL_W, ART_CELL_H = 4.2, 8
+ART_FONT_SIZE = 7
+ART_RAMP = "+*#%@@"
 ART_GAMMA = 0.75
+ART_SATURATION = 1.1
+ART_COLOR_STEP = 8
 
 PROFILE = [
     ("header", "soumya@panda"),
@@ -51,11 +53,11 @@ PROFILE = [
 THEMES = {
     "dark_mode.svg": {
         "bg": "#161b22", "text": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
-        "add": "#3fb950", "del": "#f85149", "cc": "#616e7f",
+        "add": "#3fb950", "del": "#f85149", "cc": "#616e7f", "art_shade": 1.3,
     },
     "light_mode.svg": {
         "bg": "#f6f8fa", "text": "#24292f", "key": "#953800", "value": "#0a3069",
-        "add": "#1a7f37", "del": "#cf222e", "cc": "#c2cfde",
+        "add": "#1a7f37", "del": "#cf222e", "cc": "#c2cfde", "art_shade": 1.3,
     },
 }
 
@@ -100,25 +102,53 @@ def avatar_art(avatar_url):
     try:
         response = requests.get(avatar_url, timeout=60)
         response.raise_for_status()
-        img = Image.open(BytesIO(response.content)).convert("L")
+        source = Image.open(BytesIO(response.content)).convert("RGB")
     except (requests.RequestException, OSError) as error:
         print(f"Avatar fetch failed, keeping previous art: {error}")
-        return ART_FILE.read_text().splitlines()
-    width, height = img.size
+        return json.loads(ART_FILE.read_text())
+    width, height = source.size
     crop_width = min(width, int(height * ART_COLS * ART_CELL_W / (ART_ROWS * ART_CELL_H)))
     left = (width - crop_width) // 2
-    img = img.crop((left, 0, left + crop_width, height))
-    img = ImageOps.autocontrast(img, cutoff=2)
-    img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=160, threshold=2))
-    img = img.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
-    img = ImageOps.autocontrast(img, cutoff=1)
-    img = img.point(lambda v: round(255 * (v / 255) ** ART_GAMMA))
-    lines = [
-        "".join(ART_RAMP[img.getpixel((x, y)) * len(ART_RAMP) // 256] for x in range(ART_COLS))
-        for y in range(ART_ROWS)
-    ]
-    ART_FILE.write_text("\n".join(lines) + "\n")
-    return lines
+    source = source.crop((left, 0, left + crop_width, height))
+
+    gray = ImageOps.autocontrast(source.convert("L"), cutoff=2)
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=2, percent=160, threshold=2))
+    gray = gray.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
+    gray = ImageOps.autocontrast(gray, cutoff=1)
+    gray = gray.point(lambda v: round(255 * (v / 255) ** ART_GAMMA))
+
+    color = ImageEnhance.Color(source).enhance(ART_SATURATION)
+    color = color.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
+
+    def quantize(channel):
+        return min(255, round(channel / ART_COLOR_STEP) * ART_COLOR_STEP)
+
+    art = {"lines": [], "colors": []}
+    for y in range(ART_ROWS):
+        art["lines"].append("".join(ART_RAMP[gray.getpixel((x, y)) * len(ART_RAMP) // 256] for x in range(ART_COLS)))
+        art["colors"].append(["#%02x%02x%02x" % tuple(quantize(c) for c in color.getpixel((x, y))) for x in range(ART_COLS)])
+    ART_FILE.write_text(json.dumps(art) + "\n")
+    return art
+
+
+def shade(hex_color, factor):
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % tuple(min(255, round(c * factor)) for c in (r, g, b))
+
+
+def art_line(line, colors, factor):
+    parts, run_color, run = [], None, ""
+    for char, hex_color in zip(line, colors):
+        cell_color = None if char == " " else shade(hex_color, factor)
+        if cell_color != run_color and run:
+            parts.append(f'<tspan fill="{run_color}">{escape(run)}</tspan>' if run_color else escape(run))
+            run = ""
+        if char != " " or not run:
+            run_color = cell_color
+        run += char
+    if run:
+        parts.append(f'<tspan fill="{run_color}">{escape(run)}</tspan>' if run_color else escape(run))
+    return "".join(parts)
 
 
 def repositories(affiliations):
@@ -298,10 +328,11 @@ def render(theme, art, stats):
         "text, tspan {white-space: pre;}",
         "</style>",
         f'<rect width="{width}px" height="{height}px" fill="{theme["bg"]}" rx="15"/>',
+        f'<rect x="8" y="10" width="{ART_COLS * ART_CELL_W + 14:g}" height="{ART_ROWS * ART_CELL_H + 12:g}" fill="#161b22" rx="10"/>',
         f'<text x="15" y="20" fill="{theme["text"]}" font-size="{ART_FONT_SIZE}px" font-weight="bold" class="ascii">',
     ]
-    for i, line in enumerate(art):
-        out.append(f'<tspan x="15" y="{20 + ART_CELL_H * i:g}">{escape(line)}</tspan>')
+    for i, (line, colors) in enumerate(zip(art["lines"], art["colors"])):
+        out.append(f'<tspan x="15" y="{20 + ART_CELL_H * i:g}">{art_line(line, colors, theme["art_shade"])}</tspan>')
     out.append("</text>")
     out.append(f'<text x="390" y="30" fill="{theme["text"]}">')
 
