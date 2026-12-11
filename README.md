@@ -26,7 +26,7 @@ AI engineer and founder of [Bixai](https://bixai.dev). I build tools for people 
   The operating system for your coding agent: vetted skills, playbooks and safety guards for Claude Code, Codex, Cursor and more, installed with one command. → [eos.bixai.dev](https://eos.bixai.dev)
 - **[god-of-debugger](https://github.com/soummyaanon/god-of-debugger)** <a href="https://github.com/soummyaanon/god-of-debugger/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/god-of-debugger?style=flat&label=%E2%98%85&color=0a3069"></a><br>
   Hypothesis-driven parallel debugging for coding agents: competing hypotheses, one experiment each, fix only when exactly one survives.
-- **[noteX](https://github.com/soummyaanon/-noteX)** <a href="https://github.com/soummyaanon/-noteX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/-noteX?style=flat&label=%E2%98%85&color=0a3069"></a><br>
+- **[noteX](https://github.com/soummyaanon/noteX)** <a href="https://github.com/soummyaanon/noteX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/noteX?style=flat&label=%E2%98%85&color=0a3069"></a><br>
   AI-powered personal note-taking app built with React, Appwrite and Gemini. → [notex.studio](https://notex.studio)
 
 ## Follow along
