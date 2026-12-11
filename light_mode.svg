@@ -80,7 +80,7 @@ text, tspan {white-space: pre;}
 </g>
 <g class="line" style="animation-delay: 1.00s"><text x="416" y="40" fill="#1f2328"><tspan class="title">soumya</tspan><tspan class="muted">@</tspan><tspan class="title">panda</tspan></text></g>
 <g class="line" style="animation-delay: 1.05s"><text x="416" y="59" fill="#1f2328"><tspan class="muted">OS</tspan><tspan x="536" class="sys">macOS, Linux</tspan></text></g>
-<g class="line" style="animation-delay: 1.10s"><text x="416" y="78" fill="#1f2328"><tspan class="muted">Uptime</tspan><tspan x="536" class="sys">5 years, 2 months, 14 days</tspan></text></g>
+<g class="line" style="animation-delay: 1.10s"><text x="416" y="78" fill="#1f2328"><tspan class="muted">Uptime</tspan><tspan x="536" class="sys">5 years, 2 months, 13 days</tspan></text></g>
 <g class="line" style="animation-delay: 1.15s"><text x="416" y="97" fill="#1f2328"><tspan class="muted">Host</tspan><tspan x="536" class="sys">Bixai.dev</tspan></text></g>
 <g class="line" style="animation-delay: 1.20s"><text x="416" y="116" fill="#1f2328"><tspan class="muted">Kernel</tspan><tspan x="536" class="sys">AI Engineer &amp; Founder</tspan></text></g>
 <g class="line" style="animation-delay: 1.25s"><text x="416" y="135" fill="#1f2328"><tspan class="muted">IDE</tspan><tspan x="536" class="sys">VSCode, Cursor, Claude Code</tspan></text></g>
@@ -97,8 +97,8 @@ text, tspan {white-space: pre;}
 <g class="line" style="animation-delay: 1.80s"><text x="416" y="371" fill="#1f2328"><tspan class="muted">X</tspan><tspan x="536" class="contact">SoumyapX</tspan></text></g>
 <g class="line" style="animation-delay: 1.85s"><text x="416" y="390" fill="#1f2328"><tspan class="muted">GitHub</tspan><tspan x="536" class="contact">soummyaanon</tspan></text></g>
 <g class="line" style="animation-delay: 1.90s"><text x="416" y="418" fill="#1f2328"><tspan class="section muted">GITHUB STATS</tspan></text><line x1="524.4" y1="414" x2="961" y2="414" stroke="#d0d7de"/></g>
-<g class="line" style="animation-delay: 1.95s"><text x="416" y="437" fill="#1f2328"><tspan class="muted">Repos</tspan><tspan x="536">86</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">contributed </tspan><tspan>117</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">stars </tspan><tspan>95</tspan></text></g>
+<g class="line" style="animation-delay: 1.95s"><text x="416" y="437" fill="#1f2328"><tspan class="muted">Repos</tspan><tspan x="536">86</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">contributed </tspan><tspan>117</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">stars </tspan><tspan>96</tspan></text></g>
 <g class="line" style="animation-delay: 2.00s"><text x="416" y="456" fill="#1f2328"><tspan class="muted">Commits</tspan><tspan x="536">1,756</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">followers </tspan><tspan>112</tspan></text></g>
-<g class="line" style="animation-delay: 2.05s"><text x="416" y="475" fill="#1f2328"><tspan class="muted">Lines</tspan><tspan x="536">1,755,243</tspan><tspan>   </tspan><tspan class="add">+1,901,283</tspan><tspan>  </tspan><tspan class="del">−146,040</tspan></text></g>
+<g class="line" style="animation-delay: 2.05s"><text x="416" y="475" fill="#1f2328"><tspan class="muted">Lines</tspan><tspan x="536">1,755,188</tspan><tspan>   </tspan><tspan class="add">+1,901,649</tspan><tspan>  </tspan><tspan class="del">−146,461</tspan></text></g>
 <g class="line" style="animation-delay: 2.10s"><text x="416" y="503" fill="#1f2328"><tspan class="prompt">❯</tspan> <tspan class="muted">~</tspan> <tspan class="cursor">█</tspan></text></g>
 </svg>
