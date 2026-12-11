@@ -12,23 +12,34 @@
   <a href="https://github.com/soummyaanon"><img alt="GitHub" src="https://img.shields.io/badge/-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
-## Hi, I'm Soumya
+<h2 align="center">Hi, I'm Soumya 👋</h2>
 
-AI engineer and founder of [Bixai](https://bixai.dev). I build tools for people who work with coding agents (Claude Code, Codex, Cursor), plus healthcare AI and agentic automation.
+<p align="center">
+  AI engineer and founder of <a href="https://bixai.dev"><b>Bixai</b></a>.<br>
+  I build tools for people who work with coding agents (Claude Code, Codex, Cursor),<br>
+  plus healthcare AI and agentic automation.
+</p>
 
-## What I'm building
+<br>
 
-- **[purge](https://github.com/soummyaanon/purge)** <a href="https://github.com/soummyaanon/purge/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/purge?style=flat&label=%E2%98%85&color=0a3069"></a><br>
-  Reclaim the regenerable junk on your Mac in one scan: build output, caches, Xcode DerivedData, coding-agent scratch. Zero deps, trash mode with undo. → [purge.bixai.dev](https://purge.bixai.dev/)
-- **[DEV-island](https://github.com/soummyaanon/DEV-island)** <a href="https://github.com/soummyaanon/DEV-island/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/DEV-island?style=flat&label=%E2%98%85&color=0a3069"></a><br>
-  Dynamic Island for coding agents on macOS: watch and approve Claude Code, Codex and Cursor from your MacBook notch. Native Swift, 100% local. → [download](https://github.com/soummyaanon/DEV-island-releases/releases/latest)
-- **[engineering-os](https://github.com/soummyaanon/engineering-os)** <a href="https://github.com/soummyaanon/engineering-os/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/engineering-os?style=flat&label=%E2%98%85&color=0a3069"></a><br>
-  The operating system for your coding agent: vetted skills, playbooks and safety guards for Claude Code, Codex, Cursor and more, installed with one command. → [eos.bixai.dev](https://eos.bixai.dev)
-- **[god-of-debugger](https://github.com/soummyaanon/god-of-debugger)** <a href="https://github.com/soummyaanon/god-of-debugger/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/god-of-debugger?style=flat&label=%E2%98%85&color=0a3069"></a><br>
-  Hypothesis-driven parallel debugging for coding agents: competing hypotheses, one experiment each, fix only when exactly one survives.
-- **[noteX](https://github.com/soummyaanon/noteX)** <a href="https://github.com/soummyaanon/noteX/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/soummyaanon/noteX?style=flat&label=%E2%98%85&color=0a3069"></a><br>
-  AI-powered personal note-taking app built with React, Appwrite and Gemini. → [notex.studio](https://notex.studio)
+### <samp>soumya@panda:~$ ls building/</samp>
 
-## Follow along
+| Project | What it does | Link | |
+| :-- | :-- | :-- | :-- |
+| **[purge](https://github.com/soummyaanon/purge)** | Reclaim the regenerable junk on your Mac in one scan | [purge.bixai.dev](https://purge.bixai.dev/) | [![stars](https://img.shields.io/github/stars/soummyaanon/purge?style=flat-square&label=%E2%98%85&color=0a3069)](https://github.com/soummyaanon/purge/stargazers) |
+| **[DEV-island](https://github.com/soummyaanon/DEV-island)** | Watch and approve coding agents from your MacBook notch | [download](https://github.com/soummyaanon/DEV-island-releases/releases/latest) | [![stars](https://img.shields.io/github/stars/soummyaanon/DEV-island?style=flat-square&label=%E2%98%85&color=0a3069)](https://github.com/soummyaanon/DEV-island/stargazers) |
+| **[engineering-os](https://github.com/soummyaanon/engineering-os)** | Skills, playbooks and safety guards for your coding agent | [eos.bixai.dev](https://eos.bixai.dev) | [![stars](https://img.shields.io/github/stars/soummyaanon/engineering-os?style=flat-square&label=%E2%98%85&color=0a3069)](https://github.com/soummyaanon/engineering-os/stargazers) |
+| **[god-of-debugger](https://github.com/soummyaanon/god-of-debugger)** | Hypothesis-driven parallel debugging for coding agents | [read more](https://soumyapanda.dev/projects/god-of-debugger/) | [![stars](https://img.shields.io/github/stars/soummyaanon/god-of-debugger?style=flat-square&label=%E2%98%85&color=0a3069)](https://github.com/soummyaanon/god-of-debugger/stargazers) |
 
-I ship in public. Follow me here on [GitHub](https://github.com/soummyaanon) or on [X @SoumyapX](https://x.com/SoumyapX) for new releases, and star anything you find useful. More at [soumyapanda.dev](https://soumyapanda.dev).
+### <samp>soumya@panda:~$ ls milestones/</samp>
+
+| Project | What it was | | |
+| :-- | :-- | :-- | :-- |
+| **[noteX](https://github.com/soummyaanon/noteX)** | AI note-taking app that went viral at launch | retired | [![stars](https://img.shields.io/github/stars/soummyaanon/noteX?style=flat-square&label=%E2%98%85&color=0a3069)](https://github.com/soummyaanon/noteX/stargazers) |
+
+### <samp>soumya@panda:~$ follow --releases</samp>
+
+<p align="center">
+  I ship in public. Follow me on <a href="https://github.com/soummyaanon"><b>GitHub</b></a> or <a href="https://x.com/SoumyapX"><b>X @SoumyapX</b></a> for new releases,<br>
+  and star anything you find useful. More at <a href="https://soumyapanda.dev"><b>soumyapanda.dev</b></a>.
+</p>
