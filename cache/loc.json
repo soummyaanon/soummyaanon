@@ -1,39 +1,9 @@
 {
- "Aarekhit-AI/Python-50": {
-  "additions": 583,
-  "commits": 34,
-  "deletions": 189,
-  "head": "7b8b3bfe7b855c7ca274d959b040bf0129c13d6e"
- },
  "Akaditya12/OBD-SuperStarAgent": {
   "additions": 0,
   "commits": 0,
   "deletions": 0,
   "head": "ea79de6bd6fe3d06055ba47bf674fdfba7524da2"
- },
- "Byytebandits/30Days_JavaScript_Challenge": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "d8576f5083654cc37d6e4389c667593f9a4aa796"
- },
- "Byytebandits/minimal-portfolio": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "6cdea6cf2949ece7b89ce02a1289b86cf669fc70"
- },
- "Byytebandits/my-_Portfolio": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "c4d5c20343fc0f8b8da2eb4791790acf2e7f83a7"
- },
- "Byytebandits/splex_page": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "ea82dd2cfff82a312a417128afce30efb64e16bf"
  },
  "Go-Vernier/Vernier-OSS": {
   "additions": 101338,
@@ -52,12 +22,6 @@
   "commits": 0,
   "deletions": 0,
   "head": "6483aa8070186691a780f9c5cf8380c96db60526"
- },
- "data-benefits/ClinIQ": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "72c7548b332e5313b079f31cdeae5d5fb7a4cc11"
  },
  "imRahul05/Community-Care": {
   "additions": 0,
@@ -654,10 +618,10 @@
   "head": "407e9c6802768587fde95fac6b3f679db8b83792"
  },
  "soummyaanon/soummyaanon": {
-  "additions": 2400,
-  "commits": 172,
-  "deletions": 858,
-  "head": "8bcb08f7fea1807f0bbfad9b5221f455068182f7"
+  "additions": 2583,
+  "commits": 173,
+  "deletions": 992,
+  "head": "7e6c3e2c21d3e5ac22ccd3cda59a23cc07cbfec4"
  },
  "soummyaanon/system-prompts": {
   "additions": 0,
@@ -718,12 +682,6 @@
   "commits": 0,
   "deletions": 0,
   "head": "f1a5cc9aa59dc28d661ecc42f6267cb31ea324bd"
- },
- "supersense/.github": {
-  "additions": 0,
-  "commits": 0,
-  "deletions": 0,
-  "head": "f18979a09c8a05d2468b8196580e986c3715a1e0"
  },
  "viditparashar96/Vanni-codex-hackathon": {
   "additions": 19107,
