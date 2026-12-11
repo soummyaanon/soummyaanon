@@ -22,8 +22,15 @@ ART_CELL_W, ART_CELL_H = 4.2, 8
 ART_FONT_SIZE = 7
 ART_RAMP = "+*#%@@"
 ART_GAMMA = 0.75
-ART_SATURATION = 1.1
+ART_SATURATION = 1.15
+ART_BRIGHTNESS = 1.25
 ART_COLOR_STEP = 8
+ART_X, ART_Y = 15, 20
+BAYER_4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+DITHER_PIXEL = 3
+REVEAL_STEP = 0.07
+TEXT_START = 1.0
+TEXT_STEP = 0.05
 
 PROFILE = [
     ("header", "soumya@panda"),
@@ -117,15 +124,30 @@ def avatar_art(avatar_url):
     gray = ImageOps.autocontrast(gray, cutoff=1)
     gray = gray.point(lambda v: round(255 * (v / 255) ** ART_GAMMA))
 
-    color = ImageEnhance.Color(source).enhance(ART_SATURATION)
+    color = ImageOps.autocontrast(source, cutoff=1, preserve_tone=True)
+    color = ImageEnhance.Color(color).enhance(ART_SATURATION)
+    color = ImageEnhance.Brightness(color).enhance(ART_BRIGHTNESS)
     color = color.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
 
     def quantize(channel):
         return min(255, round(channel / ART_COLOR_STEP) * ART_COLOR_STEP)
 
+    levels = len(ART_RAMP) - 1
+    values = [[gray.getpixel((x, y)) / 255 * levels for x in range(ART_COLS)] for y in range(ART_ROWS)]
+    indices = [[0] * ART_COLS for _ in range(ART_ROWS)]
+    for y in range(ART_ROWS):
+        for x in range(ART_COLS):
+            level = min(levels, max(0, round(values[y][x])))
+            indices[y][x] = level
+            error = values[y][x] - level
+            for dx, dy, weight in ((1, 0, 7), (-1, 1, 3), (0, 1, 5), (1, 1, 1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < ART_COLS and ny < ART_ROWS:
+                    values[ny][nx] += error * weight / 16
+
     art = {"lines": [], "colors": []}
     for y in range(ART_ROWS):
-        art["lines"].append("".join(ART_RAMP[gray.getpixel((x, y)) * len(ART_RAMP) // 256] for x in range(ART_COLS)))
+        art["lines"].append("".join(ART_RAMP[indices[y][x]] for x in range(ART_COLS)))
         art["colors"].append(["#%02x%02x%02x" % tuple(quantize(c) for c in color.getpixel((x, y))) for x in range(ART_COLS)])
     ART_FILE.write_text(json.dumps(art) + "\n")
     return art
@@ -326,33 +348,73 @@ def render(theme, art, stats):
         f".delColor {{fill: {theme['del']};}}",
         f".cc {{fill: {theme['cc']};}}",
         "text, tspan {white-space: pre;}",
+        "@keyframes show {from {opacity: 0;} to {opacity: 1;}}",
+        "@keyframes rise {from {opacity: 0; transform: translateX(-6px);} to {opacity: 1; transform: none;}}",
+        "@keyframes sweep {0% {transform: translateY(-60px); opacity: 0;} 8% {opacity: 1;} 60% {transform: translateY(520px); opacity: 1;} 61%, 100% {transform: translateY(520px); opacity: 0;}}",
+        "@keyframes blink {0%, 49% {opacity: 1;} 50%, 100% {opacity: 0;}}",
+        ".dither {opacity: 0; animation: show 0.01s steps(1) forwards;}",
+        ".line {opacity: 0; animation: rise 0.35s ease-out forwards;}",
+        ".beam {animation: sweep 6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s infinite;}",
+        ".cursor {animation: blink 1.1s steps(1) infinite;}",
+        "@media (prefers-reduced-motion: reduce) {.dither, .line {animation: none; opacity: 1;} .beam {display: none;} .cursor {animation: none;}}",
         "</style>",
         f'<rect width="{width}px" height="{height}px" fill="{theme["bg"]}" rx="15"/>',
-        f'<rect x="8" y="10" width="{ART_COLS * ART_CELL_W + 14:g}" height="{ART_ROWS * ART_CELL_H + 12:g}" fill="#161b22" rx="10"/>',
-        f'<text x="15" y="20" fill="{theme["text"]}" font-size="{ART_FONT_SIZE}px" font-weight="bold" class="ascii">',
     ]
+    panel_w, panel_h = ART_COLS * ART_CELL_W + 14, ART_ROWS * ART_CELL_H + 12
+    tile = DITHER_PIXEL * 4
+    out.append("<defs>")
+    for row in range(4):
+        for col in range(4):
+            level = BAYER_4[row][col]
+            out.append(
+                f'<pattern id="bayer{level}" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse">'
+                f'<rect x="{col * DITHER_PIXEL}" y="{row * DITHER_PIXEL}" width="{DITHER_PIXEL}" height="{DITHER_PIXEL}" fill="#fff"/></pattern>'
+            )
+    out.append('<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000"/></pattern>')
+    out.append('<linearGradient id="beamFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6ff" stop-opacity="0"/><stop offset="0.85" stop-color="#a5d6ff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.55"/></linearGradient>')
+    out.append(f'<clipPath id="panelClip"><rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" rx="10"/></clipPath>')
+    out.append('<mask id="reveal">')
+    for level in range(16):
+        out.append(f'<rect class="dither" style="animation-delay: {level * REVEAL_STEP:.2f}s" width="{width}" height="{height}" fill="url(#bayer{level})"/>')
+    out.append("</mask>")
+    out.append("</defs>")
+    out.append(f'<rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" fill="#161b22" rx="10"/>')
+    out.append('<g clip-path="url(#panelClip)">')
+    out.append('<g mask="url(#reveal)">')
+    out.append(f'<text x="{ART_X}" y="{ART_Y}" fill="{theme["text"]}" font-size="{ART_FONT_SIZE}px" font-weight="bold" class="ascii">')
     for i, (line, colors) in enumerate(zip(art["lines"], art["colors"])):
-        out.append(f'<tspan x="15" y="{20 + ART_CELL_H * i:g}">{art_line(line, colors, theme["art_shade"])}</tspan>')
+        out.append(f'<tspan x="{ART_X}" y="{ART_Y + ART_CELL_H * i:g}">{art_line(line, colors, theme["art_shade"])}</tspan>')
     out.append("</text>")
-    out.append(f'<text x="390" y="30" fill="{theme["text"]}">')
+    out.append("</g>")
+    out.append(f'<rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" fill="url(#scan)" opacity="0.35"/>')
+    out.append(f'<rect class="beam" x="8" y="0" width="{panel_w:g}" height="60" fill="url(#beamFill)"/>')
+    out.append("</g>")
+
+    lines = []
 
     y = 30
     for item in PROFILE:
         kind = item[0]
         if kind == "header":
-            out.append(f'<tspan x="390" y="{y}">{header_line(item[1])}</tspan>')
+            lines.append((y, header_line(item[1]), ""))
         elif kind == "row":
             value = item[2].format(uptime=stats["uptime"])
-            out.append(f'<tspan x="390" y="{y}">{row_line(item[1], value)}</tspan>')
+            lines.append((y, row_line(item[1], value), ""))
         elif kind == "blank":
-            out.append(f'<tspan x="390" y="{y}" class="cc">. </tspan>')
+            lines.append((y, ". ", "cc"))
         elif kind == "stats":
             for line in stats_lines(stats):
-                out.append(f'<tspan x="390" y="{y}">{line}</tspan>')
+                lines.append((y, line, ""))
                 y += 20
             continue
         y += 20
-    out.append("</text>")
+    lines.append((y, f'<tspan class="key">soumya@panda</tspan>:<tspan class="value">~</tspan>$ <tspan class="cursor">\u2588</tspan>', ""))
+    for index, (line_y, content, cls) in enumerate(lines):
+        extra = f" {cls}" if cls else ""
+        out.append(
+            f'<text class="line{extra}" style="animation-delay: {TEXT_START + index * TEXT_STEP:.2f}s" '
+            f'x="390" y="{line_y}" fill="{theme["text"]}">{content}</text>'
+        )
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
