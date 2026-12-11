@@ -4,7 +4,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,8 +25,8 @@ jobs:
           avatar_url=$(gh api "users/${{ github.repository_owner }}" --jq .avatar_url)
           new_hash=$(curl -sL "${avatar_url}&s=460" | sha256sum | cut -d' ' -f1)
           old_hash=$(cat cache/avatar.sha256 2>/dev/null || true)
-          minute=$(date -u +%M); hour=$(date -u +%H)
-          if [ "$EVENT" != "schedule" ] || [ "$new_hash" != "$old_hash" ] || { [ $((10#$hour % 6)) -eq 0 ] && [ $((10#$minute)) -lt 5 ]; }; then
+          hour=$(date -u +%H)
+          if [ "$EVENT" != "schedule" ] || [ "$new_hash" != "$old_hash" ] || [ $((10#$hour % 6)) -eq 0 ]; then
             echo "rebuild=true" >> "$GITHUB_OUTPUT"
             echo "$new_hash" > cache/avatar.sha256
           else
