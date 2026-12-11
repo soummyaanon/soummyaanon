@@ -3,10 +3,11 @@ import json
 import os
 from html import escape
 from io import BytesIO
+from itertools import groupby
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 from dateutil import relativedelta
 
 USER_NAME = os.environ.get("USER_NAME", "soummyaanon")
@@ -14,57 +15,75 @@ TOKEN = os.environ["ACCESS_TOKEN"]
 START_DATE = datetime.datetime(2021, 9, 28)
 ROOT = Path(__file__).parent
 CACHE_FILE = ROOT / "cache" / "loc.json"
-LINE_WIDTH = 58
 API = "https://api.github.com/graphql"
-ART_FILE = ROOT / "ascii_art.json"
-ART_COLS, ART_ROWS = 86, 61
-ART_CELL_W, ART_CELL_H = 4.2, 8
-ART_FONT_SIZE = 7
-ART_RAMP = "+*#%@@"
-ART_GAMMA = 0.75
-ART_SATURATION = 1.15
-ART_BRIGHTNESS = 1.25
-ART_COLOR_STEP = 8
-ART_X, ART_Y = 15, 20
+ART_FILE = ROOT / "art.json"
+ART_COLS, ART_ROWS = 124, 166
+ART_PIXEL = 3
+ART_STYLE_FILE = ROOT / "art_style.txt"
+ART_DEFAULT_STYLE = "violet"
+ART_BG, ART_WHITE, ART_AMBER = "#0d1117", "#e6edf3", "#ffb054"
+ART_VIOLET_RAMP = [ART_BG, "#403080", "#9676f0", "#ece4ff"]
+ART_DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
+ART_X, ART_Y = 16, 16
+CARD_W, CARD_H = 985, 530
+TEXT_X, VALUE_X, TEXT_RIGHT = 416, 536, 961
+FONT_SIZE, LINE_HEIGHT, SECTION_GAP = 15, 19, 9
+FIRST_BASELINE = 40
 BAYER_4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+HALFTONE_8 = [
+    [24, 10, 12, 26, 35, 47, 49, 37], [8, 0, 2, 14, 45, 59, 61, 51], [22, 6, 4, 16, 43, 57, 63, 53], [30, 20, 18, 28, 33, 41, 55, 39],
+    [34, 46, 48, 36, 25, 11, 13, 27], [44, 58, 60, 50, 9, 1, 3, 15], [42, 56, 62, 52, 23, 7, 5, 17], [32, 40, 54, 38, 31, 21, 19, 29],
+]
+FLOYD_STEINBERG = (16, ((1, 0, 7), (-1, 1, 3), (0, 1, 5), (1, 1, 1)))
+ATKINSON = (8, ((1, 0, 1), (2, 0, 1), (-1, 1, 1), (0, 1, 1), (1, 1, 1), (0, 2, 1)))
+# name -> (method, argument, palette). Pick one in art_style.txt.
+ART_STYLES = {
+    "fs-mono": ("diffuse", FLOYD_STEINBERG, [ART_BG, ART_WHITE]),
+    "atkinson": ("diffuse", ATKINSON, [ART_BG, ART_WHITE]),
+    "bayer-mono": ("ordered", BAYER_4, [ART_BG, ART_WHITE]),
+    "halftone": ("ordered", HALFTONE_8, [ART_BG, ART_WHITE]),
+    "violet": ("ordered", BAYER_4, ART_VIOLET_RAMP),
+    "amber": ("diffuse", ATKINSON, [ART_BG, ART_AMBER]),
+    "colour": ("colour", BAYER_4, None),
+}
 DITHER_PIXEL = 3
 REVEAL_STEP = 0.07
 TEXT_START = 1.0
 TEXT_STEP = 0.05
 
 PROFILE = [
-    ("header", "soumya@panda"),
-    ("row", ["OS"], "macOS, Linux"),
-    ("row", ["Uptime"], "{uptime}"),
-    ("row", ["Host"], "Bixai.dev"),
-    ("row", ["Kernel"], "AI Engineer & Founder"),
-    ("row", ["IDE"], "VSCode, Cursor, Claude Code"),
-    ("blank",),
-    ("row", ["Languages", "Programming"], "TypeScript, JavaScript, Python"),
-    ("row", ["Languages", "Computer"], "HTML, CSS, JSON, YAML, Markdown"),
-    ("row", ["Languages", "Real"], "English, Hindi, Odia"),
-    ("blank",),
-    ("row", ["Hobbies", "Software"], "Agentic Automation, Healthcare AI"),
-    ("row", ["Hobbies", "Building"], "AI Agents, Developer Tools"),
-    ("gap",),
-    ("header", "- Contact"),
-    ("row", ["Website"], "soumyapanda.dev"),
-    ("row", ["LinkedIn"], "soumyapanda12"),
-    ("row", ["X"], "SoumyapX"),
-    ("row", ["GitHub"], "soummyaanon"),
-    ("gap",),
-    ("header", "- GitHub Stats"),
+    ("title",),
+    ("row", "sys", "OS", "macOS, Linux"),
+    ("row", "sys", "Uptime", "{uptime}"),
+    ("row", "sys", "Host", "Bixai.dev"),
+    ("row", "sys", "Kernel", "AI Engineer & Founder"),
+    ("row", "sys", "IDE", "VSCode, Cursor, Claude Code"),
+    ("section", "Languages"),
+    ("row", "lang", "Programming", "TypeScript, JavaScript, Python"),
+    ("row", "lang", "Computer", "HTML, CSS, JSON, YAML, Markdown"),
+    ("row", "lang", "Real", "English, Hindi, Odia"),
+    ("section", "Hobbies"),
+    ("row", "hobby", "Software", "Agentic Automation, Healthcare AI"),
+    ("row", "hobby", "Building", "AI Agents, Developer Tools"),
+    ("section", "Contact"),
+    ("row", "contact", "Website", "soumyapanda.dev"),
+    ("row", "contact", "LinkedIn", "soumyapanda12"),
+    ("row", "contact", "X", "SoumyapX"),
+    ("row", "contact", "GitHub", "soummyaanon"),
+    ("section", "GitHub Stats"),
     ("stats",),
 ]
 
 THEMES = {
     "dark_mode.svg": {
-        "bg": "#161b22", "text": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
-        "add": "#3fb950", "del": "#f85149", "cc": "#616e7f", "art_shade": 1.3,
+        "bg": "#161b22", "border": "#30363d", "text": "#e6edf3", "muted": "#8b949e", "rule": "#30363d",
+        "sys": "#79c0ff", "lang": "#d2a8ff", "hobby": "#7ee787", "contact": "#ffa657",
+        "add": "#3fb950", "del": "#f85149", "prompt": "#7ee787",
     },
     "light_mode.svg": {
-        "bg": "#f6f8fa", "text": "#24292f", "key": "#953800", "value": "#0a3069",
-        "add": "#1a7f37", "del": "#cf222e", "cc": "#c2cfde", "art_shade": 1.3,
+        "bg": "#f6f8fa", "border": "#d0d7de", "text": "#1f2328", "muted": "#656d76", "rule": "#d0d7de",
+        "sys": "#0550ae", "lang": "#8250df", "hobby": "#116329", "contact": "#953800",
+        "add": "#1a7f37", "del": "#cf222e", "prompt": "#116329",
     },
 }
 
@@ -105,7 +124,79 @@ def user_info():
     return data["id"], data["createdAt"], data["followers"]["totalCount"], data["avatarUrl"]
 
 
+def art_style():
+    name = os.environ.get("ART_STYLE", "").strip()
+    if not name and ART_STYLE_FILE.exists():
+        name = ART_STYLE_FILE.read_text().strip()
+    if name not in ART_STYLES:
+        if name:
+            print(f"Unknown art style {name!r}, using {ART_DEFAULT_STYLE}. Choose from: {', '.join(ART_STYLES)}")
+        name = ART_DEFAULT_STYLE
+    return name
+
+
+def threshold(matrix, x, y):
+    size = len(matrix)
+    return (matrix[y % size][x % size] + 0.5) / (size * size)
+
+
+def dither_diffuse(values, kernel):
+    """Error diffusion to two tones: each pixel's rounding error is pushed onto its neighbours."""
+    divisor, offsets = kernel
+    values = [row[:] for row in values]
+    grid = []
+    for y in range(ART_ROWS):
+        row = []
+        for x in range(ART_COLS):
+            tone = 1 if values[y][x] >= 0.5 else 0
+            row.append(tone)
+            error = values[y][x] - tone
+            for dx, dy, weight in offsets:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < ART_COLS and ny < ART_ROWS:
+                    values[ny][nx] += error * weight / divisor
+        grid.append(row)
+    return grid
+
+
+def dither_ordered(values, matrix, tones):
+    """Ordered dither: each pixel picks the tone below or above its brightness by matrix position."""
+    top = tones - 1
+    grid = []
+    for y in range(ART_ROWS):
+        row = []
+        for x in range(ART_COLS):
+            value = min(1.0, max(0.0, values[y][x])) * top
+            low = int(value)
+            row.append(min(top, low + (value - low > threshold(matrix, x, y))))
+        grid.append(row)
+    return grid
+
+
+def dither_colour(image, matrix, steps=3):
+    """Ordered dither per RGB channel; the palette is whichever colours end up used."""
+    palette, grid = [ART_BG], []
+    for y in range(ART_ROWS):
+        row = []
+        for x in range(ART_COLS):
+            channels = []
+            for channel in image.getpixel((x, y)):
+                value = channel / 255 * (steps - 1)
+                low = int(value)
+                level = min(steps - 1, low + (value - low > threshold(matrix, x, y)))
+                channels.append(round(level / (steps - 1) * 255))
+            colour = "#%02x%02x%02x" % tuple(channels)
+            if colour == "#000000":
+                colour = ART_BG
+            if colour not in palette:
+                palette.append(colour)
+            row.append(palette.index(colour))
+        grid.append(row)
+    return palette, grid
+
+
 def avatar_art(avatar_url):
+    style = art_style()
     try:
         response = requests.get(avatar_url, timeout=60)
         response.raise_for_status()
@@ -114,63 +205,47 @@ def avatar_art(avatar_url):
         print(f"Avatar fetch failed, keeping previous art: {error}")
         return json.loads(ART_FILE.read_text())
     width, height = source.size
-    crop_width = min(width, int(height * ART_COLS * ART_CELL_W / (ART_ROWS * ART_CELL_H)))
+    crop_width = min(width, int(height * ART_COLS / ART_ROWS))
     left = (width - crop_width) // 2
     source = source.crop((left, 0, left + crop_width, height))
 
-    gray = ImageOps.autocontrast(source.convert("L"), cutoff=2)
-    gray = gray.filter(ImageFilter.UnsharpMask(radius=2, percent=160, threshold=2))
-    gray = gray.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
-    gray = ImageOps.autocontrast(gray, cutoff=1)
-    gray = gray.point(lambda v: round(255 * (v / 255) ** ART_GAMMA))
+    image = ImageOps.autocontrast(source, cutoff=1, preserve_tone=True)
+    image = image.filter(ImageFilter.UnsharpMask(radius=2, percent=140, threshold=2))
+    image = image.resize((ART_COLS, ART_ROWS), Image.Resampling.LANCZOS)
+    gray = ImageOps.autocontrast(image.convert("L"), cutoff=2)
+    values = [[gray.getpixel((x, y)) / 255 for x in range(ART_COLS)] for y in range(ART_ROWS)]
 
-    color = ImageOps.autocontrast(source, cutoff=1, preserve_tone=True)
-    color = ImageEnhance.Color(color).enhance(ART_SATURATION)
-    color = ImageEnhance.Brightness(color).enhance(ART_BRIGHTNESS)
-    color = color.resize((ART_COLS, ART_ROWS), Image.LANCZOS)
-
-    def quantize(channel):
-        return min(255, round(channel / ART_COLOR_STEP) * ART_COLOR_STEP)
-
-    levels = len(ART_RAMP) - 1
-    values = [[gray.getpixel((x, y)) / 255 * levels for x in range(ART_COLS)] for y in range(ART_ROWS)]
-    indices = [[0] * ART_COLS for _ in range(ART_ROWS)]
-    for y in range(ART_ROWS):
-        for x in range(ART_COLS):
-            level = min(levels, max(0, round(values[y][x])))
-            indices[y][x] = level
-            error = values[y][x] - level
-            for dx, dy, weight in ((1, 0, 7), (-1, 1, 3), (0, 1, 5), (1, 1, 1)):
-                nx, ny = x + dx, y + dy
-                if 0 <= nx < ART_COLS and ny < ART_ROWS:
-                    values[ny][nx] += error * weight / 16
-
-    art = {"lines": [], "colors": []}
-    for y in range(ART_ROWS):
-        art["lines"].append("".join(ART_RAMP[indices[y][x]] for x in range(ART_COLS)))
-        art["colors"].append(["#%02x%02x%02x" % tuple(quantize(c) for c in color.getpixel((x, y))) for x in range(ART_COLS)])
+    method, argument, palette = ART_STYLES[style]
+    if method == "diffuse":
+        grid = dither_diffuse(values, argument)
+    elif method == "ordered":
+        grid = dither_ordered(values, argument, len(palette))
+    else:
+        palette, grid = dither_colour(image, argument)
+    # One digit per pixel, so a style can use at most len(ART_DIGITS) colours.
+    rows = ["".join(ART_DIGITS[index] for index in row) for row in grid]
+    art = {"style": style, "palette": palette, "rows": rows}
     ART_FILE.write_text(json.dumps(art) + "\n")
     return art
 
 
-def shade(hex_color, factor):
+def luminance(hex_color):
     r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
-    return "#%02x%02x%02x" % tuple(min(255, round(c * factor)) for c in (r, g, b))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def art_line(line, colors, factor):
-    parts, run_color, run = [], None, ""
-    for char, hex_color in zip(line, colors):
-        cell_color = None if char == " " else shade(hex_color, factor)
-        if cell_color != run_color and run:
-            parts.append(f'<tspan fill="{run_color}">{escape(run)}</tspan>' if run_color else escape(run))
-            run = ""
-        if char != " " or not run:
-            run_color = cell_color
-        run += char
-    if run:
-        parts.append(f'<tspan fill="{run_color}">{escape(run)}</tspan>' if run_color else escape(run))
-    return "".join(parts)
+def art_paths(art):
+    """Return the panel background colour and one run-length path per other colour."""
+    background = min(range(len(art["palette"])), key=lambda i: luminance(art["palette"][i]))
+    runs = {}
+    for y, row in enumerate(art["rows"]):
+        for digit, group in groupby(enumerate(row), key=lambda cell: cell[1]):
+            cells = list(group)
+            index = ART_DIGITS.index(digit)
+            if index != background:
+                runs.setdefault(index, []).append(f"M{cells[0][0]} {y}h{len(cells)}v1h-{len(cells)}z")
+    paths = [f'<path fill="{art["palette"][index]}" d="{"".join(parts)}"/>' for index, parts in sorted(runs.items())]
+    return art["palette"][background], paths
 
 
 def repositories(affiliations):
@@ -275,65 +350,34 @@ def fmt(n):
     return f"{n:,}"
 
 
-def tspan(text, cls=None):
-    attr = f' class="{cls}"' if cls else ""
-    return f"<tspan{attr}>{escape(text)}</tspan>"
+def tspan(text, cls=None, x=None):
+    attrs = (f' x="{x}"' if x is not None else "") + (f' class="{cls}"' if cls else "")
+    return f"<tspan{attrs}>{escape(text)}</tspan>"
 
 
-def dots(length):
-    if length <= 0:
-        return " "
-    if length <= 2:
-        return " " * length
-    return " " + "." * (length - 2) + " "
+def row_line(key, parts):
+    """A key in the muted colour, then the value parts starting at the value column."""
+    out = [tspan(key, "muted")]
+    for i, (text, cls) in enumerate(parts):
+        out.append(tspan(text, cls, VALUE_X if i == 0 else None))
+    return "".join(out)
 
 
-def row_line(keys, value):
-    key_text = ".".join(keys)
-    pad = LINE_WIDTH - len(". ") - len(key_text) - 1 - len(value)
-    parts = [tspan(". ", "cc")]
-    for i, key in enumerate(keys):
-        if i:
-            parts.append(".")
-        parts.append(tspan(key, "key"))
-    parts.append(":")
-    parts.append(tspan(dots(pad), "cc"))
-    parts.append(tspan(value, "value"))
-    return "".join(parts)
-
-
-def header_line(label):
-    return f"{escape(label)} -" + "—" * (LINE_WIDTH - len(label) - 5) + "-—-"
-
-
-def segment(key, value, width):
-    pad = width - len(key) - 1 - len(value)
-    return [tspan(key, "key"), ":", tspan(dots(pad), "cc"), tspan(value, "value")]
-
-
-def stats_lines(stats):
-    first = [tspan(". ", "cc")]
-    first += segment("Repos", stats["repos"], 12)
-    first += [" {", tspan("Contributed", "key"), ": ", tspan(stats["contributed"], "value"), "}"]
-    used = 2 + 12 + 2 + len("Contributed") + 2 + len(stats["contributed"]) + 1
-    first += [" | "] + segment("Stars", stats["stars"], LINE_WIDTH - used - 3)
-
-    second = [tspan(". ", "cc")]
-    second += segment("Commits", stats["commits"], 30)
-    second += [" | "] + segment("Followers", stats["followers"], LINE_WIDTH - 2 - 30 - 3)
-
-    third = [tspan(". ", "cc")]
-    loc_tail = f" ( {stats['loc_add']}++, {stats['loc_del']}-- )"
-    third += segment("Lines of Code", stats["loc"], LINE_WIDTH - 2 - len(loc_tail))
-    third += [" ( ", tspan(stats["loc_add"] + "++", "addColor"), ", ", tspan(stats["loc_del"] + "--", "delColor"), " )"]
-    return ["".join(first), "".join(second), "".join(third)]
+def stats_rows(stats):
+    sep = ("  \u00b7  ", "muted")
+    return [
+        ("Repos", [(stats["repos"], None), sep, ("contributed ", "muted"), (stats["contributed"], None), sep, ("stars ", "muted"), (stats["stars"], None)]),
+        ("Commits", [(stats["commits"], None), sep, ("followers ", "muted"), (stats["followers"], None)]),
+        ("Lines", [(stats["loc"], None), ("   ", None), ("+" + stats["loc_add"], "add"), ("  ", None), ("\u2212" + stats["loc_del"], "del")]),
+    ]
 
 
 def render(theme, art, stats):
-    width, height = 985, 530
+    panel_w, panel_h = ART_COLS * ART_PIXEL, ART_ROWS * ART_PIXEL
+    panel_bg, paths = art_paths(art)
     out = [
         "<?xml version='1.0' encoding='UTF-8'?>",
-        f'<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="{width}px" height="{height}px" font-size="16px">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" width="{CARD_W}px" height="{CARD_H}px" font-size="{FONT_SIZE}px">',
         "<style>",
         "@font-face {",
         "src: local('Consolas'), local('Consolas Bold');",
@@ -342,25 +386,25 @@ def render(theme, art, stats):
         "-webkit-size-adjust: 109%;",
         "size-adjust: 109%;",
         "}",
-        f".key {{fill: {theme['key']};}}",
-        f".value {{fill: {theme['value']};}}",
-        f".addColor {{fill: {theme['add']};}}",
-        f".delColor {{fill: {theme['del']};}}",
-        f".cc {{fill: {theme['cc']};}}",
+    ]
+    for cls in ("muted", "sys", "lang", "hobby", "contact", "add", "del", "prompt"):
+        out.append(f".{cls} {{fill: {theme[cls]};}}")
+    out += [
+        ".title {font-weight: bold;}",
+        ".section {font-size: 11px; letter-spacing: 1.5px;}",
         "text, tspan {white-space: pre;}",
         "@keyframes show {from {opacity: 0;} to {opacity: 1;}}",
         "@keyframes rise {from {opacity: 0; transform: translateX(-6px);} to {opacity: 1; transform: none;}}",
-        "@keyframes sweep {0% {transform: translateY(-60px); opacity: 0;} 8% {opacity: 1;} 60% {transform: translateY(520px); opacity: 1;} 61%, 100% {transform: translateY(520px); opacity: 0;}}",
+        f"@keyframes sweep {{0% {{transform: translateY(-60px); opacity: 0;}} 10% {{opacity: 1;}} 90% {{opacity: 1;}} 100% {{transform: translateY({CARD_H}px); opacity: 0;}}}}",
         "@keyframes blink {0%, 49% {opacity: 1;} 50%, 100% {opacity: 0;}}",
         ".dither {opacity: 0; animation: show 0.01s steps(1) forwards;}",
         ".line {opacity: 0; animation: rise 0.35s ease-out forwards;}",
-        ".beam {animation: sweep 6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s infinite;}",
+        ".beam {opacity: 0; animation: sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s 1 forwards;}",
         ".cursor {animation: blink 1.1s steps(1) infinite;}",
         "@media (prefers-reduced-motion: reduce) {.dither, .line {animation: none; opacity: 1;} .beam {display: none;} .cursor {animation: none;}}",
         "</style>",
-        f'<rect width="{width}px" height="{height}px" fill="{theme["bg"]}" rx="15"/>',
+        f'<rect x="0.5" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" fill="{theme["bg"]}" stroke="{theme["border"]}" rx="14"/>',
     ]
-    panel_w, panel_h = ART_COLS * ART_CELL_W + 14, ART_ROWS * ART_CELL_H + 12
     tile = DITHER_PIXEL * 4
     out.append("<defs>")
     for row in range(4):
@@ -370,50 +414,48 @@ def render(theme, art, stats):
                 f'<pattern id="bayer{level}" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse">'
                 f'<rect x="{col * DITHER_PIXEL}" y="{row * DITHER_PIXEL}" width="{DITHER_PIXEL}" height="{DITHER_PIXEL}" fill="#fff"/></pattern>'
             )
-    out.append('<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000"/></pattern>')
-    out.append('<linearGradient id="beamFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6ff" stop-opacity="0"/><stop offset="0.85" stop-color="#a5d6ff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.55"/></linearGradient>')
-    out.append(f'<clipPath id="panelClip"><rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" rx="10"/></clipPath>')
+    out.append('<linearGradient id="beamFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/></linearGradient>')
+    out.append(f'<clipPath id="panelClip"><rect x="{ART_X}" y="{ART_Y}" width="{panel_w}" height="{panel_h}" rx="9"/></clipPath>')
     out.append('<mask id="reveal">')
     for level in range(16):
-        out.append(f'<rect class="dither" style="animation-delay: {level * REVEAL_STEP:.2f}s" width="{width}" height="{height}" fill="url(#bayer{level})"/>')
+        out.append(f'<rect class="dither" style="animation-delay: {level * REVEAL_STEP:.2f}s" width="{CARD_W}" height="{CARD_H}" fill="url(#bayer{level})"/>')
+    # A solid cover once the reveal finishes, so pattern seams never show through the art.
+    out.append(f'<rect class="dither" style="animation-delay: {16 * REVEAL_STEP:.2f}s" width="{CARD_W}" height="{CARD_H}" fill="#fff"/>')
     out.append("</mask>")
     out.append("</defs>")
-    out.append(f'<rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" fill="#161b22" rx="10"/>')
     out.append('<g clip-path="url(#panelClip)">')
-    out.append('<g mask="url(#reveal)">')
-    out.append(f'<text x="{ART_X}" y="{ART_Y}" fill="{theme["text"]}" font-size="{ART_FONT_SIZE}px" font-weight="bold" class="ascii">')
-    for i, (line, colors) in enumerate(zip(art["lines"], art["colors"])):
-        out.append(f'<tspan x="{ART_X}" y="{ART_Y + ART_CELL_H * i:g}">{art_line(line, colors, theme["art_shade"])}</tspan>')
-    out.append("</text>")
-    out.append("</g>")
-    out.append(f'<rect x="8" y="10" width="{panel_w:g}" height="{panel_h:g}" fill="url(#scan)" opacity="0.35"/>')
-    out.append(f'<rect class="beam" x="8" y="0" width="{panel_w:g}" height="60" fill="url(#beamFill)"/>')
+    out.append(f'<rect x="{ART_X}" y="{ART_Y}" width="{panel_w}" height="{panel_h}" fill="{panel_bg}"/>')
+    out.append(f'<g mask="url(#reveal)"><g transform="translate({ART_X} {ART_Y}) scale({ART_PIXEL})" shape-rendering="crispEdges">')
+    out.extend(paths)
+    out.append("</g></g>")
+    out.append(f'<rect class="beam" x="{ART_X}" y="0" width="{panel_w}" height="60" fill="url(#beamFill)"/>')
     out.append("</g>")
 
     lines = []
-
-    y = 30
+    y = FIRST_BASELINE
     for item in PROFILE:
         kind = item[0]
-        if kind == "header":
-            lines.append((y, header_line(item[1]), ""))
+        if kind == "title":
+            lines.append((y, f'<tspan class="title">soumya</tspan><tspan class="muted">@</tspan><tspan class="title">panda</tspan>', None))
+        elif kind == "section":
+            y += SECTION_GAP
+            label = item[1].upper()
+            rule_x = TEXT_X + len(label) * 8.2 + 10
+            lines.append((y, tspan(label, "section muted"), f'<line x1="{rule_x:g}" y1="{y - 4}" x2="{TEXT_RIGHT}" y2="{y - 4}" stroke="{theme["rule"]}"/>'))
         elif kind == "row":
-            value = item[2].format(uptime=stats["uptime"])
-            lines.append((y, row_line(item[1], value), ""))
-        elif kind == "blank":
-            lines.append((y, ". ", "cc"))
+            lines.append((y, row_line(item[2], [(item[3].format(uptime=stats["uptime"]), item[1])]), None))
         elif kind == "stats":
-            for line in stats_lines(stats):
-                lines.append((y, line, ""))
-                y += 20
+            for key, parts in stats_rows(stats):
+                lines.append((y, row_line(key, parts), None))
+                y += LINE_HEIGHT
             continue
-        y += 20
-    lines.append((y, f'<tspan class="key">soumya@panda</tspan>:<tspan class="value">~</tspan>$ <tspan class="cursor">\u2588</tspan>', ""))
-    for index, (line_y, content, cls) in enumerate(lines):
-        extra = f" {cls}" if cls else ""
+        y += LINE_HEIGHT
+    y += SECTION_GAP
+    lines.append((y, '<tspan class="prompt">\u276f</tspan> <tspan class="muted">~</tspan> <tspan class="cursor">\u2588</tspan>', None))
+    for index, (line_y, content, extra) in enumerate(lines):
         out.append(
-            f'<text class="line{extra}" style="animation-delay: {TEXT_START + index * TEXT_STEP:.2f}s" '
-            f'x="390" y="{line_y}" fill="{theme["text"]}">{content}</text>'
+            f'<g class="line" style="animation-delay: {TEXT_START + index * TEXT_STEP:.2f}s">'
+            f'<text x="{TEXT_X}" y="{line_y}" fill="{theme["text"]}">{content}</text>{extra or ""}</g>'
         )
     out.append("</svg>")
     return "\n".join(out) + "\n"
