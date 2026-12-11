@@ -99,6 +99,6 @@ text, tspan {white-space: pre;}
 <g class="line" style="animation-delay: 1.90s"><text x="416" y="418" fill="#1f2328"><tspan class="section muted">GITHUB STATS</tspan></text><line x1="524.4" y1="414" x2="961" y2="414" stroke="#d0d7de"/></g>
 <g class="line" style="animation-delay: 1.95s"><text x="416" y="437" fill="#1f2328"><tspan class="muted">Repos</tspan><tspan x="536">86</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">contributed </tspan><tspan>117</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">stars </tspan><tspan>96</tspan></text></g>
 <g class="line" style="animation-delay: 2.00s"><text x="416" y="456" fill="#1f2328"><tspan class="muted">Commits</tspan><tspan x="536">1,756</tspan><tspan class="muted">  ·  </tspan><tspan class="muted">followers </tspan><tspan>112</tspan></text></g>
-<g class="line" style="animation-delay: 2.05s"><text x="416" y="475" fill="#1f2328"><tspan class="muted">Lines</tspan><tspan x="536">1,755,188</tspan><tspan>   </tspan><tspan class="add">+1,901,649</tspan><tspan>  </tspan><tspan class="del">−146,461</tspan></text></g>
+<g class="line" style="animation-delay: 2.05s"><text x="416" y="475" fill="#1f2328"><tspan class="muted">Lines</tspan><tspan x="536">1,755,188</tspan><tspan>   </tspan><tspan class="add">+1,901,653</tspan><tspan>  </tspan><tspan class="del">−146,465</tspan></text></g>
 <g class="line" style="animation-delay: 2.10s"><text x="416" y="503" fill="#1f2328"><tspan class="prompt">❯</tspan> <tspan class="muted">~</tspan> <tspan class="cursor">█</tspan></text></g>
 </svg>
