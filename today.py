@@ -27,7 +27,7 @@ ART_DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 ART_X, ART_Y = 16, 16
 CARD_W, CARD_H = 985, 530
 TEXT_X, VALUE_X, TEXT_RIGHT = 416, 536, 961
-FONT_SIZE, LINE_HEIGHT, SECTION_GAP = 15, 19, 9
+FONT_SIZE, LINE_HEIGHT, SECTION_GAP = 15, 18, 9
 FIRST_BASELINE = 40
 BAYER_4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 HALFTONE_8 = [
@@ -58,10 +58,12 @@ PROFILE = [
     ("row", "sys", "Host", "Bixai.dev"),
     ("row", "sys", "Kernel", "AI Engineer & Founder"),
     ("row", "sys", "IDE", "VSCode, Cursor, Claude Code"),
-    ("section", "Languages"),
-    ("row", "lang", "Programming", "TypeScript, JavaScript, Python"),
-    ("row", "lang", "Computer", "HTML, CSS, JSON, YAML, Markdown"),
-    ("row", "lang", "Real", "English, Hindi, Odia"),
+    ("section", "Stack"),
+    ("row", "lang", "Languages", "TypeScript, JavaScript, Python, Go"),
+    ("row", "lang", "Frontend", "Next.js, React, Tailwind CSS, shadcn/ui"),
+    ("row", "lang", "Backend", "Node.js, PostgreSQL, MongoDB, Prisma"),
+    ("row", "lang", "AI & Tools", "OpenAI SDK, Anthropic SDK, Git, Vercel"),
+    ("row", "lang", "Speaks", "English, Hindi, Odia"),
     ("section", "Hobbies"),
     ("row", "hobby", "Software", "Agentic Automation, Healthcare AI"),
     ("row", "hobby", "Building", "AI Agents, Developer Tools"),
