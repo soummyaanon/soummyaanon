@@ -50,7 +50,19 @@ DITHER_PIXEL = 3
 REVEAL_STEP = 0.035
 TEXT_START = 0.45
 TEXT_STEP = 0.025
-BEAM_H = 70
+EFFECT_FILE = ROOT / "scan_effect.txt"
+EFFECT_DEFAULT = "ripple-cyan"
+# name -> (kind, overlay tint, ring count, seconds per loop). Pick one in scan_effect.txt.
+EFFECTS = {
+    "ripple-cyan": ("ripple", "cyan", 3, 3.0),
+    "ripple": ("ripple", "bright", 1, 2.6),
+    "pulse": ("pulse", "bright", 0, 3.0),
+    "none": (None, None, 0, 0),
+}
+EFFECT_START = 0.9
+CYAN_RAMP = ["#0d1117", "#0e4a5c", "#22b8cf", "#e3fafc"]
+RIPPLE_CENTER = (0.5, 0.38)
+RIPPLE_RADIUS, RIPPLE_EDGE = 60, 26
 
 PROFILE = [
     ("title",),
@@ -232,6 +244,79 @@ def avatar_art(avatar_url):
     return art
 
 
+def scan_effect():
+    name = os.environ.get("SCAN_EFFECT", "").strip()
+    if not name and EFFECT_FILE.exists():
+        name = EFFECT_FILE.read_text().strip()
+    if name not in EFFECTS:
+        if name:
+            print(f"Unknown scan effect {name!r}, using {EFFECT_DEFAULT}. Choose from: {', '.join(EFFECTS)}")
+        name = EFFECT_DEFAULT
+    return name
+
+
+def tinted(art, tint):
+    """The art with its palette remapped by brightness rank: onto the cyan ramp, or one tone brighter."""
+    order = sorted(range(len(art["palette"])), key=lambda i: luminance(art["palette"][i]))
+    palette = list(art["palette"])
+    for rank, index in enumerate(order):
+        if tint == "cyan":
+            position = rank / max(1, len(order) - 1) * (len(CYAN_RAMP) - 1)
+            low = min(int(position), len(CYAN_RAMP) - 2)
+            a, b = CYAN_RAMP[low], CYAN_RAMP[low + 1]
+            mix = lambda i: round(int(a[i:i + 2], 16) + (int(b[i:i + 2], 16) - int(a[i:i + 2], 16)) * (position - low))
+            palette[index] = "#%02x%02x%02x" % (mix(1), mix(3), mix(5))
+        else:
+            palette[index] = art["palette"][order[rank + 1]] if rank + 1 < len(order) else "#ffffff"
+    return {**art, "palette": palette}
+
+
+def effect_layer(art, panel_w, panel_h):
+    """CSS, defs and body for the looping effect: a tinted copy of the art shown through a dithered mask.
+
+    Everything is in panel-local coordinates so the dither cells line up with the art's pixels.
+    """
+    kind, tint, rings, seconds = EFFECTS[scan_effect()]
+    if not kind:
+        return [], [], []
+    back, paths = art_paths(tinted(art, tint))
+    cx, cy = panel_w * RIPPLE_CENTER[0], panel_h * RIPPLE_CENTER[1]
+    defs = [
+        f'<pattern id="fx{BAYER_4[row][col]}" width="{DITHER_PIXEL * 4}" height="{DITHER_PIXEL * 4}" patternUnits="userSpaceOnUse">'
+        f'<rect x="{col * DITHER_PIXEL}" y="{row * DITHER_PIXEL}" width="{DITHER_PIXEL}" height="{DITHER_PIXEL}" fill="#fff"/></pattern>'
+        for row in range(4) for col in range(4)
+    ]
+    mask = [f'<mask id="fxMask" maskUnits="userSpaceOnUse" x="0" y="0" width="{panel_w}" height="{panel_h}">']
+    if kind == "ripple":
+        css = [
+            "@keyframes ripple {from {transform: scale(0.05);} to {transform: scale(7);}}",
+            f".ring {{transform-origin: {cx:g}px {cy:g}px; transform: scale(0.05); animation: ripple {seconds}s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;}}",
+        ]
+        circle = lambda r: f"M{cx - r:.1f} {cy:.1f}a{r:.1f} {r:.1f} 0 1 0 {2 * r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 -{2 * r:.1f} 0z"
+        for level in range(16):
+            # Sparser dither levels get a wider ring, so the ring's edges fade out in dither steps.
+            edge = RIPPLE_EDGE * (16 - level) / 16
+            d = circle(RIPPLE_RADIUS + edge) + circle(max(RIPPLE_RADIUS - edge, 0.5))
+            ring_paths = "".join(
+                f'<path class="ring" style="animation-delay: {EFFECT_START + i * seconds / rings:.2f}s" clip-rule="evenodd" d="{d}"/>' for i in range(rings)
+            )
+            defs.append(f'<clipPath id="fxClip{level}">{ring_paths}</clipPath>')
+            mask.append(f'<rect width="{panel_w}" height="{panel_h}" fill="url(#fx{level})" clip-path="url(#fxClip{level})"/>')
+    else:
+        css = [
+            "@keyframes pulse {0%, 38% {opacity: 0;} 46%, 58% {opacity: 1;} 66%, 100% {opacity: 0;}}",
+            f".pulse {{opacity: 0; animation: pulse {seconds}s steps(1) infinite;}}",
+        ]
+        for level in range(16):
+            mask.append(f'<rect class="pulse" style="animation-delay: {EFFECT_START + level * 0.04:.2f}s" width="{panel_w}" height="{panel_h}" fill="url(#fx{level})"/>')
+    mask.append("</mask>")
+    body = [
+        f'<g class="fx" transform="translate({ART_X} {ART_Y})"><g mask="url(#fxMask)"><rect width="{panel_w}" height="{panel_h}" fill="{back}"/>'
+        f'<g transform="scale({ART_PIXEL})" shape-rendering="crispEdges">{"".join(paths)}</g></g></g>'
+    ]
+    return css, defs + mask, body
+
+
 def luminance(hex_color):
     r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -378,6 +463,7 @@ def stats_rows(stats):
 def render(theme, art, stats):
     panel_w, panel_h = ART_COLS * ART_PIXEL, ART_ROWS * ART_PIXEL
     panel_bg, paths = art_paths(art)
+    fx_css, fx_defs, fx_body = effect_layer(art, panel_w, panel_h)
     out = [
         "<?xml version='1.0' encoding='UTF-8'?>",
         f'<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" width="{CARD_W}px" height="{CARD_H}px" font-size="{FONT_SIZE}px">',
@@ -398,13 +484,12 @@ def render(theme, art, stats):
         "text, tspan {white-space: pre;}",
         "@keyframes show {from {opacity: 0;} to {opacity: 1;}}",
         "@keyframes rise {from {opacity: 0; transform: translateX(-6px);} to {opacity: 1; transform: none;}}",
-        f"@keyframes sweep {{0% {{transform: translateY(-{BEAM_H}px); opacity: 0;}} 6% {{opacity: 1;}} 62% {{opacity: 1;}} 70%, 100% {{transform: translateY({CARD_H}px); opacity: 0;}}}}",
         "@keyframes blink {0%, 49% {opacity: 1;} 50%, 100% {opacity: 0;}}",
         ".dither {opacity: 0; animation: show 0.01s steps(1) forwards;}",
         ".line {opacity: 0; animation: rise 0.35s ease-out forwards;}",
-        ".beam {opacity: 0; animation: sweep 2.2s linear 0.1s infinite;}",
+        *fx_css,
         ".cursor {animation: blink 1.1s steps(1) infinite;}",
-        "@media (prefers-reduced-motion: reduce) {.dither, .line {animation: none; opacity: 1;} .beam {display: none;} .cursor {animation: none;}}",
+        "@media (prefers-reduced-motion: reduce) {.dither, .line {animation: none; opacity: 1;} .fx {display: none;} .cursor {animation: none;}}",
         "</style>",
         f'<rect x="0.5" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" fill="{theme["bg"]}" stroke="{theme["border"]}" rx="14"/>',
     ]
@@ -417,7 +502,7 @@ def render(theme, art, stats):
                 f'<pattern id="bayer{level}" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse">'
                 f'<rect x="{col * DITHER_PIXEL}" y="{row * DITHER_PIXEL}" width="{DITHER_PIXEL}" height="{DITHER_PIXEL}" fill="#fff"/></pattern>'
             )
-    out.append('<linearGradient id="beamFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/></linearGradient>')
+    out.extend(fx_defs)
     out.append(f'<clipPath id="panelClip"><rect x="{ART_X}" y="{ART_Y}" width="{panel_w}" height="{panel_h}" rx="9"/></clipPath>')
     out.append('<mask id="reveal">')
     for level in range(16):
@@ -431,12 +516,7 @@ def render(theme, art, stats):
     out.append(f'<g mask="url(#reveal)"><g transform="translate({ART_X} {ART_Y}) scale({ART_PIXEL})" shape-rendering="crispEdges">')
     out.extend(paths)
     out.append("</g></g>")
-    # The scan beam: a soft glow, a band of dither pixels trailing it, and a bright leading edge.
-    out.append(
-        f'<g class="beam"><rect x="{ART_X}" y="0" width="{panel_w}" height="{BEAM_H}" fill="url(#beamFill)"/>'
-        f'<rect x="{ART_X}" y="{BEAM_H - 36}" width="{panel_w}" height="36" fill="url(#bayer5)" opacity="0.45"/>'
-        f'<rect x="{ART_X}" y="{BEAM_H - 2}" width="{panel_w}" height="2" fill="#fff" opacity="0.85"/></g>'
-    )
+    out.extend(fx_body)
     out.append("</g>")
 
     lines = []
