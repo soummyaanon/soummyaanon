@@ -47,9 +47,10 @@ ART_STYLES = {
     "colour": ("colour", BAYER_4, None),
 }
 DITHER_PIXEL = 3
-REVEAL_STEP = 0.07
-TEXT_START = 1.0
-TEXT_STEP = 0.05
+REVEAL_STEP = 0.035
+TEXT_START = 0.45
+TEXT_STEP = 0.025
+BEAM_H = 70
 
 PROFILE = [
     ("title",),
@@ -397,11 +398,11 @@ def render(theme, art, stats):
         "text, tspan {white-space: pre;}",
         "@keyframes show {from {opacity: 0;} to {opacity: 1;}}",
         "@keyframes rise {from {opacity: 0; transform: translateX(-6px);} to {opacity: 1; transform: none;}}",
-        f"@keyframes sweep {{0% {{transform: translateY(-60px); opacity: 0;}} 10% {{opacity: 1;}} 90% {{opacity: 1;}} 100% {{transform: translateY({CARD_H}px); opacity: 0;}}}}",
+        f"@keyframes sweep {{0% {{transform: translateY(-{BEAM_H}px); opacity: 0;}} 6% {{opacity: 1;}} 62% {{opacity: 1;}} 70%, 100% {{transform: translateY({CARD_H}px); opacity: 0;}}}}",
         "@keyframes blink {0%, 49% {opacity: 1;} 50%, 100% {opacity: 0;}}",
         ".dither {opacity: 0; animation: show 0.01s steps(1) forwards;}",
         ".line {opacity: 0; animation: rise 0.35s ease-out forwards;}",
-        ".beam {opacity: 0; animation: sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s 1 forwards;}",
+        ".beam {opacity: 0; animation: sweep 2.2s linear 0.1s infinite;}",
         ".cursor {animation: blink 1.1s steps(1) infinite;}",
         "@media (prefers-reduced-motion: reduce) {.dither, .line {animation: none; opacity: 1;} .beam {display: none;} .cursor {animation: none;}}",
         "</style>",
@@ -430,7 +431,12 @@ def render(theme, art, stats):
     out.append(f'<g mask="url(#reveal)"><g transform="translate({ART_X} {ART_Y}) scale({ART_PIXEL})" shape-rendering="crispEdges">')
     out.extend(paths)
     out.append("</g></g>")
-    out.append(f'<rect class="beam" x="{ART_X}" y="0" width="{panel_w}" height="60" fill="url(#beamFill)"/>')
+    # The scan beam: a soft glow, a band of dither pixels trailing it, and a bright leading edge.
+    out.append(
+        f'<g class="beam"><rect x="{ART_X}" y="0" width="{panel_w}" height="{BEAM_H}" fill="url(#beamFill)"/>'
+        f'<rect x="{ART_X}" y="{BEAM_H - 36}" width="{panel_w}" height="36" fill="url(#bayer5)" opacity="0.45"/>'
+        f'<rect x="{ART_X}" y="{BEAM_H - 2}" width="{panel_w}" height="2" fill="#fff" opacity="0.85"/></g>'
+    )
     out.append("</g>")
 
     lines = []
