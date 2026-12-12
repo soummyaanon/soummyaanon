@@ -54,9 +54,9 @@ EFFECT_FILE = ROOT / "scan_effect.txt"
 EFFECT_DEFAULT = "ripple-cyan"
 # name -> (kind, overlay tint, ring count, seconds per loop). Pick one in scan_effect.txt.
 EFFECTS = {
-    "ripple-cyan": ("ripple", "cyan", 3, 3.0),
-    "ripple": ("ripple", "bright", 1, 2.6),
-    "pulse": ("pulse", "bright", 0, 3.0),
+    "ripple-cyan": ("ripple", "cyan", 3, 7.5),
+    "ripple": ("ripple", "bright", 1, 5.5),
+    "pulse": ("pulse", "bright", 0, 6.0),
     "none": (None, None, 0, 0),
 }
 EFFECT_START = 0.9
