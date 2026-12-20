@@ -129,7 +129,7 @@ text, tspan {white-space: pre;}
 </g>
 <g class="line" style="animation-delay: 0.45s"><text x="416" y="40" fill="#1f2328"><tspan class="title">soumya</tspan><tspan class="muted">@</tspan><tspan class="title">panda</tspan></text></g>
 <g class="line" style="animation-delay: 0.48s"><text x="416" y="58" fill="#1f2328"><tspan class="muted">OS</tspan><tspan x="536" class="sys">macOS, Linux</tspan></text></g>
-<g class="line" style="animation-delay: 0.50s"><text x="416" y="76" fill="#1f2328"><tspan class="muted">Uptime</tspan><tspan x="536" class="sys">5 years, 2 months, 21 days</tspan></text></g>
+<g class="line" style="animation-delay: 0.50s"><text x="416" y="76" fill="#1f2328"><tspan class="muted">Uptime</tspan><tspan x="536" class="sys">5 years, 2 months, 22 days</tspan></text></g>
 <g class="line" style="animation-delay: 0.53s"><text x="416" y="94" fill="#1f2328"><tspan class="muted">Host</tspan><tspan x="536" class="sys">Bixai.dev</tspan></text></g>
 <g class="line" style="animation-delay: 0.55s"><text x="416" y="112" fill="#1f2328"><tspan class="muted">Kernel</tspan><tspan x="536" class="sys">AI Engineer &amp; Founder</tspan></text></g>
 <g class="line" style="animation-delay: 0.57s"><text x="416" y="130" fill="#1f2328"><tspan class="muted">IDE</tspan><tspan x="536" class="sys">VSCode, Cursor, Claude Code</tspan></text></g>
