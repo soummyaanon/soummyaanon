@@ -35,3 +35,8 @@
 <p align="center">
   <sub>I ship in public. Follow on <a href="https://github.com/soummyaanon">GitHub</a> or <a href="https://x.com/SoumyapX">X</a> for new releases.</sub>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./fire_dark.svg">
+  <img alt="Yellow ASCII fire burning along the bottom of the page" src="./fire_light.svg" width="100%">
+</picture>
