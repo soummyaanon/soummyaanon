@@ -462,10 +462,10 @@
   "head": "6855e1e5fb1124964f74d41898fdbfc779eac739"
  },
  "soummyaanon/engineering-os": {
-  "additions": 11334,
-  "commits": 28,
-  "deletions": 1933,
-  "head": "b79faf268ceca000427d1ee4081bf018f808e37d"
+  "additions": 13235,
+  "commits": 29,
+  "deletions": 1961,
+  "head": "7149a09d1104aee93354c957fb2cbbbd1963429c"
  },
  "soummyaanon/experience-primer-copilot-soummyaanon": {
   "additions": 80,
@@ -615,7 +615,7 @@
   "additions": 5567,
   "commits": 185,
   "deletions": 1710,
-  "head": "bbfcd7a4be5a8e70263a5554eef014453828d36e"
+  "head": "98574d1be25edbb1c7002aa493fd2014dad1ea8b"
  },
  "soummyaanon/system-prompts": {
   "additions": 0,
